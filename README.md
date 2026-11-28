@@ -9,7 +9,7 @@ A mobile-first chess position and game analyzer. It evaluates positions and grad
 | Where | What |
 |-------|------|
 | **[jwkunz.github.io/Inspector_Blanque](https://jwkunz.github.io/Inspector_Blanque/)** | The web app, always the latest `main` (deployed by GitHub Pages) |
-| **[Releases](https://github.com/jwkunz/Inspector_Blanque/releases)** | `inspector-blanque-vX.Y.Z.html`, a single self-contained file you can save and open locally, and `inspector-blanque-vX.Y.Z-debug.apk`, the Android app |
+| **[Releases](https://github.com/jwkunz/Inspector_Blanque/releases)** | `inspector-blanque-vX.Y.Z.html`, a single self-contained file you can save and open locally, and `inspector-blanque-vX.Y.Z.apk`, the Android app |
 
 ## Features
 
@@ -86,11 +86,11 @@ cd Android
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Pass `-PskipWebBuild` to reuse an existing `web/dist/` build. The APK is a debug build; a Play Store upload needs a signed release build, which is not set up here.
+Pass `-PskipWebBuild` to reuse an existing `web/dist/` build. CI signs the release APK with the key in the repository's `RELEASE_*` secrets. A local `assembleRelease` without them produces an unsigned APK.
 
 ## Continuous integration
 
-- **`ci.yml`** runs on pushes to `main`, tags and pull requests: checks the version, builds the single HTML file (and verifies it has no external references), and builds the debug APK.
+- **`ci.yml`** runs on pushes to `main`, tags and pull requests: checks the version, builds the single HTML file (and verifies it has no external references), and builds the release APK.
 - **On a `v*` tag** it also publishes a GitHub release containing the HTML file and the APK.
 - **`pages.yml`** builds the single HTML file and deploys it to GitHub Pages on every push to `main`.
 
